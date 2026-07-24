@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analyze Plant - PlantGuard AI</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<!-- Chart.js for Dashboard -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="container">
+<a href="index.html" class="logo"><i class="fas fa-leaf"></i> PlantGuard AI</a>
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="analyze.html" class="active btn-primary">Analyze Plant</a>
+</div>
+</div>
+</nav>
+
+<div class="analysis-container">
+
+<div class="form-title">
+<h2><i class="fas fa-camera"></i> Plant Analysis</h2>
+<p>Upload plant image and enter field details</p>
+</div>
+
+<!-- Upload -->
+<div class="upload-area" id="dropZone">
+<i class="fas fa-cloud-upload-alt upload-icon"></i>
+<p class="upload-text">Click to Upload Plant Image</p>
+<input type="file" id="plantUpload" accept="image/*" hidden>
+<img id="imagePreview" style="display:none; max-width:100%;">
+</div>
+
+<!-- Farmer Inputs -->
+<div style="margin-top:30px;">
+<h3>Enter Field Details</h3>
+<input type="number" id="soilPH" placeholder="Soil pH (6-7 ideal)" class="input-field">
+<input type="number" id="temperature" placeholder="Temperature (°C)" class="input-field">
+<input type="number" id="rainfall" placeholder="Rainfall (mm)" class="input-field">
+<input type="number" id="humidity" placeholder="Humidity (%)" class="input-field">
+</div>
+
+<button id="analyzeBtn" class="btn-primary" style="margin-top:20px;">Analyze</button>
+
+<!-- Loading -->
+<div id="loading" style="display:none; margin-top:20px;">
+<p>AI Processing...</p>
+</div>
+
+<!-- Result Card -->
+<div id="resultCard" style="display:none; margin-top:30px;">
+<h3 id="resPlant"></h3>
+<p><strong>Status:</strong> <span id="resStatus"></span></p>
+<p><strong>Confidence:</strong> <span id="resConfidence"></span></p>
+
+<h4>Detected Disease:</h4>
+<p id="resDisease"></p>
+
+<h4>Recommended Treatment:</h4>
+<p id="resSolution"></p>
+
+<h4>Predicted Yield:</h4>
+<p id="resYield"></p>
+
+<h4>Farming Strategy:</h4>
+<p id="resStrategy"></p>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard" style="margin-top:40px; display:none;">
+<h2>Farm Dashboard</h2>
+<div style="display:flex; flex-wrap:wrap; gap:30px; margin-top:20px;">
+<!-- Yield Chart -->
+<div style="flex:1; min-width:300px;">
+<h3>Yield Prediction</h3>
+<canvas id="yieldChart" width="400" height="200"></canvas>
+</div>
+<!-- Climate Chart -->
+<div style="flex:1; min-width:300px;">
+<h3>Climate Trend</h3>
+<canvas id="climateChart" width="400" height="200"></canvas>
+</div>
+<!-- Soil Meter -->
+<div style="flex:1; min-width:300px; text-align:center;">
+<h3>Soil Health</h3>
+<div id="soilHealth" style="width:150px; height:150px; margin:auto;"></div>
+</div>
+<!-- Disease Status -->
+<div style="flex:1; min-width:300px; text-align:center;">
+<h3>Disease Status</h3>
+<div id="diseaseStatus" style="font-size:1.5rem; font-weight:bold; margin-top:30px;"></div>
+</div>
+</div>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

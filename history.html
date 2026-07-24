@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis History - PlantGuard AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo"><i class="fas fa-leaf"></i> PlantGuard AI</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="analyze.html">Analyze Plant</a>
+                <a href="history.html" class="active">History</a>
+                <a href="login.html" class="btn-outline" id="nav-auth">Login</a>
+            </div>
+            <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 40px; margin-bottom: 40px; flex: 1;">
+        <h2 style="margin-bottom: 30px; color: var(--dark);"><i class="fas fa-history"></i> Your Analysis History</h2>
+        
+        <div id="historyList" class="history-grid">
+            <!-- History items will be loaded here -->
+            <div class="loading-spinner" style="display: block; grid-column: 1/-1;">
+                <div class="spinner"></div>
+                <p>Loading your history...</p>
+            </div>
+        </div>
+
+        <div id="noHistory" style="display: none; text-align: center; padding: 60px; background: white; border-radius: 12px; box-shadow: var(--shadow);">
+            <i class="fas fa-folder-open" style="font-size: 4rem; color: var(--gray); margin-bottom: 20px;"></i>
+            <h3>No history found</h3>
+            <p>You haven't analyzed any plants yet. Start your first scan today!</p>
+            <a href="analyze.html" class="btn-primary" style="margin-top: 20px;">Start Analysis</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 PlantGuard AI. Protecting nature through technology.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
